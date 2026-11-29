@@ -1,6 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { doc, onSnapshot } from "firebase/firestore";
 import { motion } from "framer-motion";
+import { db } from "@/lib/firebase";
+
+const DEFAULT_ABOUT_BIO =
+  "I'm a full-stack developer who loves turning ambitious ideas into fast, polished products. I work primarily with Next.js, TypeScript and Firebase — from designing responsive interfaces to building secure, scalable backends. I care about the details: clean architecture, smooth interactions, and experiences that feel instant on every device.\n\nWhen I'm not shipping code, I'm exploring new tools, refining my craft, and looking for the next problem worth solving.";
 
 const skills = [
   "Next.js",
@@ -22,6 +28,29 @@ const textVariants = {
 };
 
 export default function About() {
+  const [aboutBio, setAboutBio] = useState(DEFAULT_ABOUT_BIO);
+
+  useEffect(() => {
+    const unsubscribe = onSnapshot(
+      doc(db, "settings", "main"),
+      (snapshot) => {
+        const data = snapshot.data();
+        const savedBio = data?.aboutBio;
+
+        setAboutBio(
+          typeof savedBio === "string" && savedBio.trim()
+            ? savedBio
+            : DEFAULT_ABOUT_BIO,
+        );
+      },
+      (error) => {
+        console.error("Error fetching site settings: ", error);
+      },
+    );
+
+    return () => unsubscribe();
+  }, []);
+
   return (
     <section
       id="about"
@@ -54,22 +83,9 @@ export default function About() {
 
           <motion.p
             variants={textVariants}
-            className="mt-7 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg"
+            className="mt-7 max-w-xl text-base leading-relaxed whitespace-pre-line text-white/60 sm:text-lg"
           >
-            I&apos;m a full-stack developer who loves turning ambitious ideas into
-            fast, polished products. I work primarily with Next.js, TypeScript
-            and Firebase — from designing responsive interfaces to building
-            secure, scalable backends. I care about the details: clean
-            architecture, smooth interactions, and experiences that feel instant
-            on every device.
-          </motion.p>
-
-          <motion.p
-            variants={textVariants}
-            className="mt-4 max-w-xl text-base leading-relaxed text-white/50 sm:text-lg"
-          >
-            When I&apos;m not shipping code, I&apos;m exploring new tools, refining my
-            craft, and looking for the next problem worth solving.
+            {aboutBio}
           </motion.p>
 
           <motion.div variants={textVariants} className="mt-10">

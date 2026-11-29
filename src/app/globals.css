@@ -6,6 +6,10 @@
 /* Default to a dark theme regardless of the user's OS preference. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
   color-scheme: dark;
   --background: #000000;

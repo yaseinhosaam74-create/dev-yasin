@@ -1,7 +1,14 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { doc, onSnapshot } from "firebase/firestore";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { db } from "@/lib/firebase";
+
+const DEFAULT_HERO_NAME = "Yasin Hosaam";
+const DEFAULT_HERO_TAGLINE =
+  "Building high-performance, modern web experiences with Next.js & Firebase.";
 
 const groupVariants = {
   hidden: {},
@@ -27,6 +34,35 @@ const itemVariants = {
 
 export default function Hero() {
   const prefersReducedMotion = useReducedMotion();
+  const [heroName, setHeroName] = useState(DEFAULT_HERO_NAME);
+  const [heroTagline, setHeroTagline] = useState(DEFAULT_HERO_TAGLINE);
+
+  useEffect(() => {
+    const unsubscribe = onSnapshot(
+      doc(db, "settings", "main"),
+      (snapshot) => {
+        const data = snapshot.data();
+        const savedName = data?.heroName;
+        const savedTagline = data?.heroTagline;
+
+        setHeroName(
+          typeof savedName === "string" && savedName.trim()
+            ? savedName
+            : DEFAULT_HERO_NAME,
+        );
+        setHeroTagline(
+          typeof savedTagline === "string" && savedTagline.trim()
+            ? savedTagline
+            : DEFAULT_HERO_TAGLINE,
+        );
+      },
+      (error) => {
+        console.error("Error fetching site settings: ", error);
+      },
+    );
+
+    return () => unsubscribe();
+  }, []);
 
   return (
     <section
@@ -79,7 +115,7 @@ export default function Hero() {
           variants={itemVariants}
           className="text-6xl font-bold tracking-tight text-white sm:text-7xl md:text-8xl lg:text-[7.5rem] lg:leading-[1.05]"
         >
-          Yasin Hosaam
+          {heroName}
         </motion.h1>
 
         <motion.p
@@ -102,8 +138,7 @@ export default function Hero() {
           variants={itemVariants}
           className="mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg"
         >
-          Building high-performance, modern web experiences with Next.js &amp;
-          Firebase.
+          {heroTagline}
         </motion.p>
 
         <motion.a
