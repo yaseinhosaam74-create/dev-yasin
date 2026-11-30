@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { doc, getDoc } from "firebase/firestore";
 import { Space_Grotesk } from "next/font/google";
 import Navbar from "@/components/Navbar";
-import SiteMetadataSync from "@/components/SiteMetadataSync";
+import SEOHandler from "@/components/SEOHandler";
 import { db } from "@/lib/firebase";
 import "./globals.css";
 
@@ -34,14 +35,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
       className={`dark ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-text">
-        <SiteMetadataSync />
+        <SEOHandler />
         <Navbar />
         {children}
       </body>

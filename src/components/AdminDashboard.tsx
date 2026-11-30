@@ -75,7 +75,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
       if (!user) {
-        router.replace("/admin/login");
+        router.replace("/yh-login");
       } else {
         setChecking(false);
       }
@@ -353,7 +353,7 @@ export default function AdminDashboard() {
 
   const handleLogout = async () => {
     await signOut(auth);
-    router.replace("/admin/login");
+    router.replace("/yh-login");
   };
 
   if (checking) {

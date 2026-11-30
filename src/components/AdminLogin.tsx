@@ -1,10 +1,20 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { Loader2 } from "lucide-react";
 import { auth } from "@/lib/firebase";
+
+const SAFE_INPUT_PATTERN = /^[a-zA-Z0-9@._-]+$/;
+const RETRY_DELAY_MS = 3000;
+
+// Allow-list check: anything outside these characters is rejected before it
+// ever reaches Firebase Auth. React escapes rendered values as well.
+function sanitizeInput(str: string) {
+  const trimmed = str.trim();
+  return SAFE_INPUT_PATTERN.test(trimmed) ? trimmed : "";
+}
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -12,17 +22,43 @@ export default function AdminLogin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [retryAt, setRetryAt] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (retryAt === null) return;
+
+    const timer = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(timer);
+  }, [retryAt]);
+
+  const secondsLeft =
+    retryAt === null ? 0 : Math.max(0, Math.ceil((retryAt - now) / 1000));
+  const isDisabled = loading || secondsLeft > 0;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
+
+    if (secondsLeft > 0) return;
+
+    const safeEmail = sanitizeInput(email);
+    if (!safeEmail) {
+      setError("Enter a valid email address.");
+      return;
+    }
+    if (!password) {
+      setError("Enter your password.");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
-      router.push("/admin/dashboard");
-    } catch (error) {
-      const code = (error as { code?: string })?.code;
+      await signInWithEmailAndPassword(auth, safeEmail, password);
+      router.push("/yh-control");
+    } catch (signInError) {
+      const code = (signInError as { code?: string })?.code;
       let message = "Unable to sign in. Please try again.";
 
       if (
@@ -37,6 +73,8 @@ export default function AdminLogin() {
       }
 
       setError(message);
+      setNow(Date.now());
+      setRetryAt(Date.now() + RETRY_DELAY_MS);
     } finally {
       setLoading(false);
     }
@@ -109,7 +147,7 @@ export default function AdminLogin() {
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={isDisabled}
             className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-full border border-[#8B0000] bg-[#8B0000]/70 px-8 py-4 text-sm font-semibold tracking-wide text-white transition-colors duration-300 hover:border-[#FF0000] hover:bg-[#FF0000] hover:shadow-[0_0_35px_rgba(255,0,0,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF0000] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? (
@@ -117,6 +155,8 @@ export default function AdminLogin() {
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Signing in...
               </>
+            ) : secondsLeft > 0 ? (
+              `Try again in ${secondsLeft}s`
             ) : (
               "Login"
             )}

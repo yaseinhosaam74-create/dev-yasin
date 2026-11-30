@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Tailwind v4: load the legacy JS/TS config that defines the custom palette. */
-@config "../../tailwind.config.ts";
+@config "../../../tailwind.config.ts";
 
 /* Default to a dark theme regardless of the user's OS preference. */
 @custom-variant dark (&:where(.dark, .dark *));
