@@ -1,31 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-];
-
-function Logo({ onClick }: { onClick?: () => void }) {
-  return (
-    <a
-      href="#home"
-      onClick={onClick}
-      className="text-2xl font-bold tracking-tight text-white"
-    >
-      Yasin<span className="text-[#FF0000]">.</span>
-    </a>
-  );
-}
+import FullScreenMenu from "@/components/FullScreenMenu";
+import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 
 export default function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -35,104 +18,63 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    if (!isMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
     };
-  }, [isOpen]);
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMenuOpen]);
 
   return (
     <>
-      <motion.header
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${
-          scrolled || isOpen
-            ? "border-b border-white/10 bg-black/50 backdrop-blur-md"
+      <header
+        className={`fixed top-0 left-0 z-50 w-full ${
+          scrolled
+            ? "border-b border-light-text/10 bg-light-bg backdrop-blur-md"
             : "bg-transparent"
         }`}
       >
         <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
-          <Logo />
-
-          <ul className="hidden items-center gap-9 md:flex">
-            {navLinks.map(({ label, href }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  className="relative text-sm font-medium tracking-wide text-white/70 transition-colors duration-300 hover:text-[#FF0000] after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-[#FF0000] after:transition-all after:duration-300 hover:after:w-full"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <Link
+            href="/"
+            onClick={() => setIsMenuOpen(false)}
+            className="group inline-flex items-baseline text-2xl font-bold tracking-tight text-light-text"
+          >
+            <TextHoverEffect className="text-hover-effect" text="Yasin" />
+            <motion.span
+              aria-hidden="true"
+              className="ml-[0.02em] text-light-text/40 transition-colors duration-300 group-hover:text-brand-accent"
+              whileHover={{ y: -2 }}
+            >
+              .
+            </motion.span>
+          </Link>
 
           <button
             type="button"
-            onClick={() => setIsOpen(true)}
+            onClick={() => setIsMenuOpen(true)}
             aria-label="Open menu"
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-            className="rounded-full border border-white/15 p-2 text-white transition-colors duration-300 hover:border-[#FF0000] hover:text-[#FF0000] md:hidden"
+            aria-haspopup="dialog"
+            aria-expanded={isMenuOpen}
+            aria-controls="full-screen-menu"
+            className="bg-light-surface text-light-text flex shrink-0 cursor-pointer items-center gap-2.5 rounded-full border border-light-text/10 px-2 py-2 pr-4 shadow-sm transition-colors hover:border-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent sm:gap-3 sm:pr-6"
           >
-            <Menu className="h-6 w-6" />
+            <span className="bg-brand-accent flex h-10 w-10 flex-col items-center justify-center rounded-full">
+              <span className="mb-1 h-[2px] w-4 bg-light-surface" />
+              <span className="h-[2px] w-4 bg-light-surface" />
+            </span>
+            <span className="text-light-text text-base font-bold whitespace-nowrap sm:text-lg">
+              Menu
+            </span>
           </button>
         </nav>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex flex-col bg-black/95 backdrop-blur-xl md:hidden"
-          >
-            <div className="flex h-20 items-center justify-between px-6">
-              <Logo onClick={() => setIsOpen(false)} />
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label="Close menu"
-                className="rounded-full border border-white/15 p-2 text-white transition-colors duration-300 hover:border-[#FF0000] hover:text-[#FF0000]"
-              >
-                <X className="h-6 w-6" />
-              </button>
-            </div>
-
-            <motion.ul
-              initial="hidden"
-              animate="show"
-              variants={{
-                hidden: {},
-                show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
-              }}
-              className="flex flex-1 flex-col items-center justify-center gap-8"
-            >
-              {navLinks.map(({ label, href }) => (
-                <motion.li
-                  key={label}
-                  variants={{
-                    hidden: { opacity: 0, y: 20 },
-                    show: { opacity: 1, y: 0 },
-                  }}
-                >
-                  <a
-                    href={href}
-                    onClick={() => setIsOpen(false)}
-                    className="text-4xl font-semibold tracking-tight text-white transition-colors duration-300 hover:text-[#FF0000]"
-                  >
-                    {label}
-                  </a>
-                </motion.li>
-              ))}
-            </motion.ul>
-          </motion.div>
-        )}
+        {isMenuOpen && <FullScreenMenu onClose={() => setIsMenuOpen(false)} />}
       </AnimatePresence>
     </>
   );

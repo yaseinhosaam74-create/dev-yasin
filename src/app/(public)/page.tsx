@@ -1,17 +1,12 @@
-import About from "@/components/About";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
-import Projects from "@/components/Projects";
+import MaintenanceGuard from "@/components/MaintenanceGuard";
 
 export default function Home() {
   return (
-    <>
-      <Hero />
-      <About />
-      <Projects />
-      <Contact />
-      <Footer />
-    </>
+    <MaintenanceGuard pageId="home">
+      <main className="min-h-screen bg-light-bg">
+        <Hero />
+      </main>
+    </MaintenanceGuard>
   );
 }

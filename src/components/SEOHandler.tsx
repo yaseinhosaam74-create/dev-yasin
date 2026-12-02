@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import Script from "next/script";
 import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
@@ -17,7 +16,6 @@ type SeoSettings = {
   projectsTitle: string;
   projectsDescription: string;
   projectsKeywords: string;
-  googleAnalyticsId: string;
 };
 
 const EMPTY_SEO: SeoSettings = {
@@ -27,18 +25,10 @@ const EMPTY_SEO: SeoSettings = {
   projectsTitle: "",
   projectsDescription: "",
   projectsKeywords: "",
-  googleAnalyticsId: "",
 };
 
 const readString = (value: unknown) =>
   typeof value === "string" && value.trim() ? value.trim() : "";
-
-// GA4 measurement IDs are G- followed by letters/numbers. Validating before
-// interpolation keeps the inline gtag snippet safe to execute.
-const normalizeGaId = (value: string) => {
-  const id = value.trim();
-  return /^G-[A-Z0-9]+$/i.test(id) ? id.toUpperCase() : "";
-};
 
 function upsertMeta(name: "description" | "keywords", content: string) {
   let tag = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
@@ -81,7 +71,6 @@ export default function SEOHandler() {
           projectsTitle: readString(data?.projectsTitle),
           projectsDescription: readString(data?.projectsDescription),
           projectsKeywords: readString(data?.projectsKeywords),
-          googleAnalyticsId: readString(data?.googleAnalyticsId),
         });
         setSeoLoaded(true);
       },
@@ -154,29 +143,5 @@ export default function SEOHandler() {
     mainLoaded,
   ]);
 
-  const googleAnalyticsId = normalizeGaId(seo.googleAnalyticsId);
-
-  if (!googleAnalyticsId) return null;
-
-  return (
-    <>
-      <Script
-        key={`ga-loader-${googleAnalyticsId}`}
-        src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleAnalyticsId)}`}
-        strategy="afterInteractive"
-      />
-      <Script
-        key={`ga-config-${googleAnalyticsId}`}
-        id="google-analytics-config"
-        strategy="afterInteractive"
-      >
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', ${JSON.stringify(googleAnalyticsId)});
-        `}
-      </Script>
-    </>
-  );
+  return null;
 }

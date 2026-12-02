@@ -1,39 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { doc, onSnapshot } from "firebase/firestore";
+import { motion } from "framer-motion";
+import gsap from "gsap";
 import { ArrowRight } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import SplitType from "split-type";
+import TextFlip from "@/components/TextFlip";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { db } from "@/lib/firebase";
 
 const DEFAULT_HERO_NAME = "Yasin Hosaam";
 const DEFAULT_HERO_TAGLINE =
   "Building high-performance, modern web experiences with Next.js & Firebase.";
-
-const groupVariants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.14,
-      delayChildren: 0.15,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 32 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  },
-};
+const HERO_TITLE = "Creative Developer";
 
 export default function Hero() {
-  const prefersReducedMotion = useReducedMotion();
+  const rootRef = useRef<HTMLElement>(null);
+  const nameRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLElement>(null);
   const [heroName, setHeroName] = useState(DEFAULT_HERO_NAME);
   const [heroTagline, setHeroTagline] = useState(DEFAULT_HERO_TAGLINE);
 
@@ -64,94 +50,128 @@ export default function Hero() {
     return () => unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Splitting the title into inline-block characters removes word-break
+    // opportunities, which breaks the name mid-word on narrow screens.
+    if (window.matchMedia("(max-width: 767px)").matches) return;
+
+    let disposed = false;
+    const splits: SplitType[] = [];
+    let ctx: gsap.Context | null = null;
+
+    const init = () => {
+      if (disposed) return;
+      ctx = gsap.context(() => {
+        const targets = [nameRef.current, titleRef.current].filter(
+          (el): el is HTMLElement => el !== null,
+        );
+
+        targets.forEach((el, i) => {
+          // Only split the visible copy. Splitting the whole TextFlip wrapper
+          // pulls its hidden hover copy into the layout and doubles the height.
+          const splitTarget =
+            el.querySelector<HTMLElement>("[data-flip-text]") ?? el;
+          const split = new SplitType(splitTarget, { types: "chars" });
+          splits.push(split);
+          if (split.chars?.length) {
+            gsap.from(split.chars, {
+              y: 100,
+              opacity: 0,
+              stagger: 0.05,
+              duration: 0.8,
+              ease: "power4.out",
+              delay: 0.15 + i * 0.2,
+            });
+          }
+        });
+      }, rootRef);
+    };
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => requestAnimationFrame(init));
+    } else {
+      requestAnimationFrame(init);
+    }
+
+    return () => {
+      disposed = true;
+      ctx?.revert();
+      splits.forEach((s) => s.revert());
+    };
+  }, [heroName]);
+
+  useScrollReveal(rootRef, {
+    selector: ".hero-reveal",
+    y: 24,
+    duration: 0.8,
+    stagger: 0.1,
+    start: "top 95%",
+  });
+
   return (
     <section
+      ref={rootRef}
       id="home"
-      className="relative flex min-h-screen scroll-mt-20 items-center justify-center overflow-hidden bg-black px-6 py-24"
+      className="relative flex min-h-svh w-full scroll-mt-20 items-center overflow-hidden bg-light-bg px-5 py-24 sm:px-6 sm:py-28"
     >
-      {/* Subtle grid pattern, faded out toward the edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,0,0,0.09)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,0,0,0.09)_1px,transparent_1px)] bg-size-[64px_64px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-brand-accent)_8%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-brand-accent)_8%,transparent)_1px,transparent_1px)] bg-size-[80px_80px] [mask-image:radial-gradient(ellipse_at_center,var(--color-light-bg),transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-accent/10 blur-[160px]"
       />
 
-      {/* Slowly drifting red glow */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/4 left-1/4 h-[36rem] w-[36rem] rounded-full bg-[#8B0000]/30 blur-[150px]"
-        animate={
-          prefersReducedMotion
-            ? undefined
-            : {
-                x: [-40, 60, -40],
-                y: [-20, 40, -20],
-                scale: [1, 1.15, 1],
-              }
-        }
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-1/4 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#FF0000]/10 blur-[130px]"
-        animate={
-          prefersReducedMotion
-            ? undefined
-            : {
-                x: [30, -40, 30],
-                scale: [1, 1.2, 1],
-              }
-        }
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-      />
+      <div className="relative z-10 mx-auto w-full">
+        <div className="hero-reveal mb-6 flex max-w-full flex-wrap items-center gap-3 sm:mb-8 sm:gap-4">
+          <span className="h-px w-10 shrink-0 bg-brand-accent sm:w-14" />
+          <span className="text-[10px] font-semibold tracking-[0.25em] text-brand-accent uppercase sm:text-xs sm:tracking-[0.4em]">
+            Independent Creative Developer
+          </span>
+        </div>
 
-      {/* Foreground content */}
-      <motion.div
-        initial={prefersReducedMotion ? false : "hidden"}
-        animate="show"
-        variants={groupVariants}
-        className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center"
-      >
-        <motion.h1
-          variants={itemVariants}
-          className="text-6xl font-bold tracking-tight text-white sm:text-7xl md:text-8xl lg:text-[7.5rem] lg:leading-[1.05]"
+        <h1
+          ref={nameRef as React.RefObject<HTMLHeadingElement>}
+          className="text-hover-effect w-full break-words font-syne text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-light-text uppercase md:text-[10vw]"
         >
-          {heroName}
-        </motion.h1>
+          <TextFlip text={heroName} />
+        </h1>
+
+        <div
+          ref={titleRef as React.RefObject<HTMLDivElement>}
+          className="text-hover-effect mt-5 w-full max-w-full break-words font-syne text-2xl font-bold leading-[1.05] tracking-[-0.02em] text-brand-accent uppercase sm:mt-6 sm:text-4xl md:text-[6vw]"
+        >
+          <TextFlip text={HERO_TITLE} />
+        </div>
 
         <motion.p
-          variants={itemVariants}
           dir="rtl"
           lang="ar"
-          className="mt-4 font-serif text-2xl tracking-wide text-white/60 sm:text-3xl"
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 1.5, duration: 0.8 }}
+          className="mt-7 font-syne text-xl tracking-wide text-light-muted sm:mt-8 sm:text-3xl"
         >
-          ياسين حسام
+          <TextFlip text="ياسين حسام" />
         </motion.p>
 
-        <motion.p
-          variants={itemVariants}
-          className="mt-9 text-lg font-semibold tracking-[0.22em] text-[#FF0000] uppercase sm:text-2xl"
-        >
-          Full-Stack Web Developer
-        </motion.p>
-
-        <motion.p
-          variants={itemVariants}
-          className="mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg"
-        >
+        <p className="hero-reveal mt-6 max-w-2xl text-sm leading-relaxed text-light-muted sm:mt-8 sm:text-lg">
           {heroTagline}
-        </motion.p>
+        </p>
 
-        <motion.a
-          href="#projects"
-          variants={itemVariants}
-          whileHover={{ scale: 1.04, transition: { duration: 0.25 } }}
-          whileTap={{ scale: 0.98, transition: { duration: 0.15 } }}
-          className="group mt-11 inline-flex items-center gap-3 rounded-full border border-[#8B0000] bg-[#8B0000]/25 px-8 py-4 text-sm font-semibold tracking-wide text-white transition-colors duration-300 hover:border-[#FF0000] hover:bg-[#FF0000] hover:shadow-[0_0_35px_rgba(255,0,0,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF0000]"
-        >
-          View My Work
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </motion.a>
-      </motion.div>
+        <div className="hero-reveal mt-9 sm:mt-12">
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-3 rounded-full border border-light-text px-6 py-3.5 text-xs font-medium tracking-[0.18em] text-light-text uppercase transition-all hover:border-brand-accent hover:bg-brand-accent hover:text-light-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent sm:px-8 sm:py-4 sm:text-sm"
+          >
+            View Work
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }

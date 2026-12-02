@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@config "../../tailwind.config.ts";
+
+:root {
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-light-bg: #f5f5f5;
+  --color-light-surface: #ffffff;
+  --color-light-text: #111111;
+  --color-light-muted: #6b7280;
+  --color-brand-accent: #ff4d4d;
+  --font-sans: var(--font-inter);
+}
+
+html,
+body {
+  max-width: 100%;
+  /* `clip` prevents stray decorative overflow without creating a scroll
+     container, so Lenis keeps controlling the window scroll. */
+  overflow-x: clip;
+}
+
+body {
+  width: 100%;
+  background-color: #f5f5f5;
+  color: #111111;
+  font-family: var(--font-inter);
+  cursor: none;
+}
+
+/* Touch devices do not have a custom pointer, so keep native interactions. */
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
+::selection {
+  background-color: var(--color-brand-accent);
+  color: var(--color-light-surface);
+}
+
+/* SplitType typography: char-level hover lift across all display type. */
+.split-hover {
+  perspective: 900px;
+}
+
+.split-hover .line {
+  display: block;
+}
+
+.split-hover .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.split-hover .char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform, color;
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.45s ease;
+  transition-delay: calc(var(--char-index, 0) * 16ms);
+}
+
+.split-hover:hover .char {
+  color: var(--color-brand-accent);
+  transform: translateY(-0.1em) rotate(-3deg);
+}
+
+.split-hover:hover .char:nth-child(even) {
+  transform: translateY(0.07em) rotate(2deg);
+}
+
+/* Premium title hover used by project cards. */
+.text-hover-effect {
+  display: inline-block;
+  transition:
+    color 0.35s ease,
+    text-shadow 0.35s ease;
+}
+
+.text-hover-effect:hover {
+  color: var(--color-brand-accent);
+  text-shadow: 0 0 24px rgba(255, 77, 77, 0.18);
+}
+
+/* Admin polish: every enabled control gets the same tactile lift. */
+.admin-ui button:not(:disabled) {
+  transition-property:
+    transform, border-color, background-color, color, box-shadow;
+  will-change: transform;
+}
+
+.admin-ui button:not(:disabled):hover {
+  transform: scale(1.05);
+}

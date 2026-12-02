@@ -5,8 +5,8 @@ import dynamic from "next/dynamic";
 const AdminLogin = dynamic(() => import("@/components/AdminLogin"), {
   ssr: false,
   loading: () => (
-    <main className="flex min-h-screen items-center justify-center bg-black">
-      <p className="text-sm text-white/50">Loading...</p>
+    <main className="flex min-h-screen items-center justify-center bg-light-bg">
+      <p className="text-sm text-light-muted">Loading...</p>
     </main>
   ),
 });

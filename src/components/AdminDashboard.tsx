@@ -358,27 +358,27 @@ export default function AdminDashboard() {
 
   if (checking) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-black px-6 pt-20">
-        <p className="text-sm text-white/50">Checking authentication...</p>
+      <main className="flex min-h-screen items-center justify-center bg-light-bg px-6 pt-20">
+        <p className="text-sm text-light-muted">Checking authentication...</p>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-black px-6 pt-28 pb-20">
+    <main className="min-h-screen bg-light-bg px-6 pt-28 pb-20">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="mb-5 flex items-center gap-4">
-              <span className="h-px w-10 bg-[#FF0000]" />
-              <span className="text-xs font-semibold tracking-[0.35em] text-[#FF0000] uppercase">
+              <span className="h-px w-10 bg-brand-accent" />
+              <span className="text-xs font-semibold tracking-[0.35em] text-brand-accent uppercase">
                 Admin
               </span>
             </div>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h1 className="text-3xl font-bold tracking-tight text-light-text sm:text-4xl">
               Welcome to Admin Dashboard
             </h1>
-            <p className="mt-3 text-sm text-white/50">
+            <p className="mt-3 text-sm text-light-muted">
               Add, review and manage the projects shown on your portfolio.
             </p>
           </div>
@@ -386,7 +386,7 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-3 self-start rounded-full border border-[#8B0000] bg-[#8B0000]/70 px-7 py-3 text-sm font-semibold tracking-wide text-white transition-colors duration-300 hover:border-[#FF0000] hover:bg-[#FF0000] hover:shadow-[0_0_35px_rgba(255,0,0,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF0000]"
+            className="inline-flex items-center gap-3 self-start rounded-full border border-brand-accent bg-brand-accent px-7 py-3 text-sm font-semibold tracking-wide text-light-text transition-colors duration-300 hover:border-brand-accent hover:bg-brand-accent hover:shadow-[0_0_35px_color-mix(in_srgb,var(--color-brand-accent)_45%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
           >
             <LogOut className="h-4 w-4" />
             Logout
@@ -395,8 +395,8 @@ export default function AdminDashboard() {
 
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
           {/* Add / edit project form */}
-          <section className="rounded-2xl border border-white/10 bg-zinc-900/70 p-6 shadow-2xl sm:p-8">
-            <h2 className="text-xl font-semibold tracking-tight text-white">
+          <section className="rounded-2xl border border-light-text/10 bg-light-surface p-6 shadow-2xl sm:p-8">
+            <h2 className="text-xl font-semibold tracking-tight text-light-text">
               {editingId ? "Edit Project" : "Add New Project"}
             </h2>
 
@@ -407,7 +407,7 @@ export default function AdminDashboard() {
               <div>
                 <label
                   htmlFor="project-title"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   Project Title
                 </label>
@@ -418,14 +418,14 @@ export default function AdminDashboard() {
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   placeholder="My awesome project"
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="project-description"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   Description
                 </label>
@@ -436,14 +436,14 @@ export default function AdminDashboard() {
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
                   placeholder="What does this project do?"
-                  className="w-full resize-y rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full resize-y rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="project-tech"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   Tech Stack
                 </label>
@@ -454,9 +454,9 @@ export default function AdminDashboard() {
                   value={techStack}
                   onChange={(event) => setTechStack(event.target.value)}
                   placeholder="Next.js, Firebase, Tailwind"
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
-                <p className="mt-2 text-xs text-white/35">
+                <p className="mt-2 text-xs text-light-muted/70">
                   Separate each technology with a comma.
                 </p>
               </div>
@@ -464,7 +464,7 @@ export default function AdminDashboard() {
               <div>
                 <label
                   htmlFor="project-link"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   Project Link
                 </label>
@@ -475,14 +475,14 @@ export default function AdminDashboard() {
                   value={link}
                   onChange={(event) => setLink(event.target.value)}
                   placeholder="https://example.com"
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="project-image"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   Cover Image
                 </label>
@@ -492,14 +492,14 @@ export default function AdminDashboard() {
                   accept="image/*"
                   onChange={handleImageUpload}
                   disabled={uploadingImage}
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-white/60 file:mr-4 file:rounded-full file:border-0 file:bg-[#8B0000]/70 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-[#FF0000] focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-sm text-light-muted file:mr-4 file:rounded-full file:border-0 file:bg-brand-accent file:px-4 file:py-2 file:text-sm file:font-semibold file:text-light-text hover:file:bg-brand-accent focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
                 />
-                <p className="mt-2 text-xs text-white/35">
+                <p className="mt-2 text-xs text-light-muted/70">
                   Uploads go directly to Cloudinary using an unsigned preset.
                 </p>
 
                 {uploadingImage && (
-                  <p className="mt-3 flex items-center gap-2 text-xs text-white/60">
+                  <p className="mt-3 flex items-center gap-2 text-xs text-light-muted">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     Uploading image...
                   </p>
@@ -508,14 +508,14 @@ export default function AdminDashboard() {
                 {imageError && (
                   <p
                     role="alert"
-                    className="mt-3 rounded-lg border border-[#FF0000]/40 bg-[#8B0000]/20 px-4 py-3 text-xs text-[#FF6B6B]"
+                    className="mt-3 rounded-lg border border-brand-accent/40 bg-brand-accent/20 px-4 py-3 text-xs text-light-text"
                   >
                     {imageError}
                   </p>
                 )}
 
                 {imageUrl && (
-                  <div className="relative mt-4 aspect-video overflow-hidden rounded-xl border border-[#8B0000]/60">
+                  <div className="relative mt-4 aspect-video overflow-hidden rounded-xl border border-brand-accent">
                     <Image
                       src={imageUrl}
                       alt="Project cover preview"
@@ -529,7 +529,7 @@ export default function AdminDashboard() {
                         setImageUrl("");
                         setImageError("");
                       }}
-                      className="absolute top-2 right-2 rounded-full border border-white/20 bg-black/80 px-3 py-1.5 text-xs font-semibold text-white transition-colors duration-300 hover:border-[#FF0000] hover:text-[#FF0000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0000]"
+                      className="absolute top-2 right-2 rounded-full border border-light-text/10 bg-light-bg px-3 py-1.5 text-xs font-semibold text-light-text transition-colors duration-300 hover:border-brand-accent hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
                     >
                       Remove
                     </button>
@@ -540,7 +540,7 @@ export default function AdminDashboard() {
               {success && (
                 <p
                   role="status"
-                  className="rounded-lg border border-[#FF0000]/40 bg-[#8B0000]/20 px-4 py-3 text-sm text-[#FF8A8A]"
+                  className="rounded-lg border border-brand-accent/40 bg-brand-accent/20 px-4 py-3 text-sm text-light-text"
                 >
                   {success}
                 </p>
@@ -548,7 +548,7 @@ export default function AdminDashboard() {
               {error && (
                 <p
                   role="alert"
-                  className="rounded-lg border border-[#FF0000]/40 bg-[#8B0000]/20 px-4 py-3 text-sm text-[#FF6B6B]"
+                  className="rounded-lg border border-brand-accent/40 bg-brand-accent/20 px-4 py-3 text-sm text-light-text"
                 >
                   {error}
                 </p>
@@ -558,7 +558,7 @@ export default function AdminDashboard() {
                 <button
                   type="submit"
                   disabled={submitting || uploadingImage}
-                  className="inline-flex flex-1 items-center justify-center gap-3 rounded-full border border-[#8B0000] bg-[#8B0000]/70 px-8 py-4 text-sm font-semibold tracking-wide text-white transition-colors duration-300 hover:border-[#FF0000] hover:bg-[#FF0000] hover:shadow-[0_0_35px_rgba(255,0,0,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF0000] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex flex-1 items-center justify-center gap-3 rounded-full border border-brand-accent bg-brand-accent px-8 py-4 text-sm font-semibold tracking-wide text-light-text transition-colors duration-300 hover:border-brand-accent hover:bg-brand-accent hover:shadow-[0_0_35px_color-mix(in_srgb,var(--color-brand-accent)_45%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? (
                     <>
@@ -577,7 +577,7 @@ export default function AdminDashboard() {
                     type="button"
                     onClick={handleCancelEdit}
                     disabled={submitting || uploadingImage}
-                    className="inline-flex items-center justify-center rounded-full border border-zinc-700 px-7 py-4 text-sm font-semibold tracking-wide text-white/70 transition-colors duration-300 hover:border-[#FF0000] hover:text-[#FF0000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF0000] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex items-center justify-center rounded-full border border-light-text/10 px-7 py-4 text-sm font-semibold tracking-wide text-light-muted transition-colors duration-300 hover:border-brand-accent hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     Cancel Edit
                   </button>
@@ -587,12 +587,12 @@ export default function AdminDashboard() {
           </section>
 
           {/* Existing projects */}
-          <section className="rounded-2xl border border-white/10 bg-zinc-900/70 p-6 shadow-2xl sm:p-8">
+          <section className="rounded-2xl border border-light-text/10 bg-light-surface p-6 shadow-2xl sm:p-8">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold tracking-tight text-white">
+              <h2 className="text-xl font-semibold tracking-tight text-light-text">
                 Projects
               </h2>
-              <span className="rounded-full border border-[#8B0000]/70 bg-[#8B0000]/15 px-3 py-1 text-xs font-semibold text-white/80">
+              <span className="rounded-full border border-brand-accent/70 bg-brand-accent/15 px-3 py-1 text-xs font-semibold text-light-muted">
                 {projects.length}
               </span>
             </div>
@@ -600,14 +600,14 @@ export default function AdminDashboard() {
             {fetchError && (
               <p
                 role="alert"
-                className="mt-6 rounded-lg border border-[#FF0000]/40 bg-[#8B0000]/20 px-4 py-3 text-sm text-[#FF6B6B]"
+                className="mt-6 rounded-lg border border-brand-accent/40 bg-brand-accent/20 px-4 py-3 text-sm text-light-text"
               >
                 {fetchError}
               </p>
             )}
 
             {!fetchError && projects.length === 0 && (
-              <p className="mt-8 rounded-xl border border-dashed border-zinc-700 px-4 py-10 text-center text-sm text-white/40">
+              <p className="mt-8 rounded-xl border border-dashed border-light-text/10 px-4 py-10 text-center text-sm text-light-muted/70">
                 No projects yet. Add your first one with the form.
               </p>
             )}
@@ -619,17 +619,17 @@ export default function AdminDashboard() {
                     key={project.id}
                     className={`rounded-xl border p-4 transition-colors duration-300 ${
                       editingId === project.id
-                        ? "border-[#FF0000]/60 bg-[#8B0000]/10"
-                        : "border-zinc-800 bg-black/40"
+                        ? "border-brand-accent bg-brand-accent/10"
+                        : "border-light-text/10 bg-light-bg"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <p className="truncate font-medium text-white">
+                        <p className="truncate font-medium text-light-text">
                           {project.title}
                         </p>
                         {project.techStack.length > 0 && (
-                          <p className="mt-1 truncate text-xs text-white/40">
+                          <p className="mt-1 truncate text-xs text-light-muted/70">
                             {project.techStack.join(" · ")}
                           </p>
                         )}
@@ -640,7 +640,7 @@ export default function AdminDashboard() {
                           onClick={() => handleEdit(project)}
                           title="Edit"
                           aria-label={`Edit ${project.title}`}
-                          className="rounded-lg border border-zinc-700 p-2 text-white/40 transition-colors duration-300 hover:border-[#FF0000] hover:text-[#FF0000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0000]"
+                          className="rounded-lg border border-light-text/10 p-2 text-light-muted/70 transition-colors duration-300 hover:border-brand-accent hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
                         >
                           <Edit className="h-4 w-4" />
                         </button>
@@ -649,7 +649,7 @@ export default function AdminDashboard() {
                           onClick={() => handleDelete(project.id)}
                           title="Delete"
                           aria-label={`Delete ${project.title}`}
-                          className="rounded-lg border border-zinc-700 p-2 text-white/40 transition-colors duration-300 hover:border-[#FF0000] hover:text-[#FF0000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0000]"
+                          className="rounded-lg border border-light-text/10 p-2 text-light-muted/70 transition-colors duration-300 hover:border-brand-accent hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -663,14 +663,14 @@ export default function AdminDashboard() {
         </div>
 
         {/* Site settings */}
-        <section className="mt-8 rounded-2xl border border-white/10 bg-zinc-900/70 p-6 shadow-2xl sm:p-8">
+        <section className="mt-8 rounded-2xl border border-light-text/10 bg-light-surface p-6 shadow-2xl sm:p-8">
           <div className="mb-6 flex items-center gap-4">
-            <span className="h-px w-10 bg-[#FF0000]" />
+            <span className="h-px w-10 bg-brand-accent" />
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-white">
+              <h2 className="text-xl font-semibold tracking-tight text-light-text">
                 Site Settings
               </h2>
-              <p className="mt-1 text-sm text-white/50">
+              <p className="mt-1 text-sm text-light-muted">
                 Control the site metadata, social links and section text. Changes
                 appear on the live site automatically.
               </p>
@@ -680,7 +680,7 @@ export default function AdminDashboard() {
           {settingsLoading ? (
             <div
               aria-live="polite"
-              className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-black/40 px-4 py-6 text-sm text-white/50"
+              className="flex items-center gap-3 rounded-xl border border-light-text/10 bg-light-bg px-4 py-6 text-sm text-light-muted"
             >
               <Loader2 className="h-4 w-4 animate-spin" />
               Loading site settings...
@@ -693,7 +693,7 @@ export default function AdminDashboard() {
               <div className="md:col-span-2">
                 <label
                   htmlFor="site-title"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   Site Title
                 </label>
@@ -704,9 +704,9 @@ export default function AdminDashboard() {
                   value={siteTitle}
                   onChange={(event) => setSiteTitle(event.target.value)}
                   placeholder="Yasin Hosaam | Portfolio"
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
-                <p className="mt-2 text-xs text-white/35">
+                <p className="mt-2 text-xs text-light-muted/70">
                   Shown as the browser tab title and used for SEO.
                 </p>
               </div>
@@ -714,7 +714,7 @@ export default function AdminDashboard() {
               <div className="md:col-span-2">
                 <label
                   htmlFor="site-description"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   Site Description
                 </label>
@@ -725,14 +725,14 @@ export default function AdminDashboard() {
                   value={siteDescription}
                   onChange={(event) => setSiteDescription(event.target.value)}
                   placeholder="A short description for search engines"
-                  className="w-full resize-y rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full resize-y rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
               </div>
 
               <div className="md:col-span-2">
                 <label
                   htmlFor="favicon-url"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   Favicon URL
                 </label>
@@ -742,9 +742,9 @@ export default function AdminDashboard() {
                   value={faviconUrl}
                   onChange={(event) => setFaviconUrl(event.target.value)}
                   placeholder="https://example.com/favicon.png"
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
-                <p className="mt-2 text-xs text-white/35">
+                <p className="mt-2 text-xs text-light-muted/70">
                   Leave blank to use the default /favicon.ico.
                 </p>
               </div>
@@ -752,7 +752,7 @@ export default function AdminDashboard() {
               <div>
                 <label
                   htmlFor="github-url"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   GitHub URL
                 </label>
@@ -762,14 +762,14 @@ export default function AdminDashboard() {
                   value={githubUrl}
                   onChange={(event) => setGithubUrl(event.target.value)}
                   placeholder="https://github.com/username"
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="linkedin-url"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   LinkedIn URL
                 </label>
@@ -779,14 +779,14 @@ export default function AdminDashboard() {
                   value={linkedinUrl}
                   onChange={(event) => setLinkedinUrl(event.target.value)}
                   placeholder="https://linkedin.com/in/username"
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="hero-name"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   Hero Name
                 </label>
@@ -797,14 +797,14 @@ export default function AdminDashboard() {
                   value={heroName}
                   onChange={(event) => setHeroName(event.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="hero-tagline"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   Hero Tagline
                 </label>
@@ -815,14 +815,14 @@ export default function AdminDashboard() {
                   value={heroTagline}
                   onChange={(event) => setHeroTagline(event.target.value)}
                   placeholder="A short line about what you build"
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
               </div>
 
               <div className="md:col-span-2">
                 <label
                   htmlFor="about-bio"
-                  className="mb-2 block text-sm font-medium text-white/70"
+                  className="mb-2 block text-sm font-medium text-light-muted"
                 >
                   About Bio
                 </label>
@@ -833,9 +833,9 @@ export default function AdminDashboard() {
                   value={aboutBio}
                   onChange={(event) => setAboutBio(event.target.value)}
                   placeholder="Tell visitors about yourself"
-                  className="w-full resize-y rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#FF0000] focus:ring-1 focus:ring-[#FF0000]/40 focus:outline-none"
+                  className="w-full resize-y rounded-xl border border-light-text/10 bg-light-surface px-4 py-3 text-light-text placeholder:text-light-muted/70 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/40 focus:outline-none"
                 />
-                <p className="mt-2 text-xs text-white/35">
+                <p className="mt-2 text-xs text-light-muted/70">
                   Blank lines create paragraph breaks on the About section.
                 </p>
               </div>
@@ -843,7 +843,7 @@ export default function AdminDashboard() {
               {settingsSuccess && (
                 <p
                   role="status"
-                  className="rounded-lg border border-[#FF0000]/40 bg-[#8B0000]/20 px-4 py-3 text-sm text-[#FF8A8A] md:col-span-2"
+                  className="rounded-lg border border-brand-accent/40 bg-brand-accent/20 px-4 py-3 text-sm text-light-text md:col-span-2"
                 >
                   {settingsSuccess}
                 </p>
@@ -851,7 +851,7 @@ export default function AdminDashboard() {
               {settingsError && (
                 <p
                   role="alert"
-                  className="rounded-lg border border-[#FF0000]/40 bg-[#8B0000]/20 px-4 py-3 text-sm text-[#FF6B6B] md:col-span-2"
+                  className="rounded-lg border border-brand-accent/40 bg-brand-accent/20 px-4 py-3 text-sm text-light-text md:col-span-2"
                 >
                   {settingsError}
                 </p>
@@ -861,7 +861,7 @@ export default function AdminDashboard() {
                 <button
                   type="submit"
                   disabled={settingsSaving}
-                  className="inline-flex items-center justify-center gap-3 rounded-full border border-[#8B0000] bg-[#8B0000]/70 px-8 py-4 text-sm font-semibold tracking-wide text-white transition-colors duration-300 hover:border-[#FF0000] hover:bg-[#FF0000] hover:shadow-[0_0_35px_rgba(255,0,0,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF0000] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-3 rounded-full border border-brand-accent bg-brand-accent px-8 py-4 text-sm font-semibold tracking-wide text-light-text transition-colors duration-300 hover:border-brand-accent hover:bg-brand-accent hover:shadow-[0_0_35px_color-mix(in_srgb,var(--color-brand-accent)_45%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {settingsSaving ? (
                     <>

@@ -1,51 +1,67 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { doc, getDoc } from "firebase/firestore";
-import { Space_Grotesk } from "next/font/google";
+import AnalyticsProvider from "@/components/AnalyticsProvider";
+import CustomCursor from "@/components/CustomCursor";
+import Footer from "@/components/Footer";
+import MaintenanceGuard from "@/components/MaintenanceGuard";
 import Navbar from "@/components/Navbar";
+import Preloader from "@/components/Preloader";
 import SEOHandler from "@/components/SEOHandler";
+import SmoothScroll from "@/components/SmoothScroll";
 import { db } from "@/lib/firebase";
-import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
+const DEFAULT_SITE_TITLE = "Yasin Hosaam";
+const DEFAULT_SITE_DESCRIPTION =
+  "A modern portfolio website built with Next.js and Firebase.";
+const DEFAULT_FAVICON_URL = "/favicon.ico";
 
 const readString = (value: unknown, fallback: string) =>
   typeof value === "string" && value.trim() ? value : fallback;
 
+async function readSettingsDocument(id: "global" | "main") {
+  try {
+    const snapshot = await getDoc(doc(db, "settings", id));
+    return snapshot.data() ?? {};
+  } catch (error) {
+    console.error(`Error fetching settings/${id} for metadata: `, error);
+    return {};
+  }
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   "use cache";
 
-  let settings: Record<string, unknown> = {};
-
-  try {
-    const snapshot = await getDoc(doc(db, "settings", "main"));
-    settings = snapshot.data() ?? {};
-  } catch (error) {
-    console.error("Error fetching site settings for metadata: ", error);
-  }
+  const [globalSettings, mainSettings] = await Promise.all([
+    readSettingsDocument("global"),
+    readSettingsDocument("main"),
+  ]);
 
   return {
-    title: readString(settings.siteTitle, "Yasin Hosaam"),
-    description: readString(settings.siteDescription, "Portfolio"),
-    icons: { icon: readString(settings.faviconUrl, "/favicon.ico") },
+    title: readString(mainSettings.siteTitle, DEFAULT_SITE_TITLE),
+    description: readString(
+      globalSettings.siteDescription,
+      readString(mainSettings.siteDescription, DEFAULT_SITE_DESCRIPTION),
+    ),
+    icons: {
+      icon: readString(mainSettings.faviconUrl, DEFAULT_FAVICON_URL),
+    },
   };
 }
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`dark ${spaceGrotesk.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col bg-background font-sans text-text">
-        <SEOHandler />
+    <>
+      <SEOHandler />
+      <Preloader />
+      <CustomCursor />
+      <SmoothScroll />
+      <MaintenanceGuard>
         <Navbar />
         {children}
-      </body>
-    </html>
+        <Footer />
+      </MaintenanceGuard>
+      <AnalyticsProvider />
+    </>
   );
 }
